@@ -36,7 +36,7 @@ const EventCalendar = ({ onDateSelect, selectedDate, showBookedDates = true }) =
   };
 
   const { daysInMonth, firstDayOfMonth } = getDaysInMonth(currentDate);
-  const today = new Date(2025, 10, 13); 
+  const today = new Date(2025, 10, 13);
   today.setHours(0, 0, 0, 0);
 
   const isDateBooked = (date) => bookedDates.includes(`${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`);
@@ -64,18 +64,18 @@ const EventCalendar = ({ onDateSelect, selectedDate, showBookedDates = true }) =
   };
 
   return (
-    <div className="bg-amber-50 rounded-xl shadow-lg p-6 transition-all duration-300 hover:shadow-xl border border-stone-200">
+    <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl shadow-violet-100 p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-pink-100 border border-violet-50">
       <div className="flex items-center justify-between mb-6">
-        <button onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1))} className="p-2 hover:bg-stone-200 rounded-lg transition-all duration-200 transform hover:scale-110 text-stone-700">
-          <ChevronLeft className="w-6 h-6" />
+        <button onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1))} className="p-2 hover:bg-violet-100 rounded-full transition-all duration-200 transform hover:scale-110">
+          <ChevronLeft className="w-6 h-6 text-violet-400" />
         </button>
-        <h3 className="text-xl font-bold text-green-900 tracking-wide">{currentDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h3>
-        <button onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1))} className="p-2 hover:bg-stone-200 rounded-lg transition-all duration-200 transform hover:scale-110 text-stone-700">
-          <ChevronRight className="w-6 h-6" />
+        <h3 className="text-xl font-bold text-slate-600 tracking-wide">{currentDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h3>
+        <button onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1))} className="p-2 hover:bg-violet-100 rounded-full transition-all duration-200 transform hover:scale-110">
+          <ChevronRight className="w-6 h-6 text-violet-400" />
         </button>
       </div>
       <div className="grid grid-cols-7 gap-2 mb-2">
-        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => <div key={d} className="text-center text-sm font-semibold text-stone-500 py-2">{d}</div>)}
+        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => <div key={d} className="text-center text-sm font-semibold text-slate-400 py-2">{d}</div>)}
       </div>
       <div className="grid grid-cols-7 gap-2">
         {Array.from({ length: firstDayOfMonth }).map((_, i) => <div key={`e-${i}`} />)}
@@ -84,22 +84,22 @@ const EventCalendar = ({ onDateSelect, selectedDate, showBookedDates = true }) =
           const locked = showBookedDates && (isDatePast(date) || isDateBooked(date));
           return (
             <button key={date} onClick={() => handleDateClick(date)} onMouseEnter={() => setHoveredDate(date)} onMouseLeave={() => setHoveredDate(null)} disabled={locked}
-              className={`aspect-square flex items-center justify-center rounded-lg text-sm font-medium transition-all duration-200 transform 
-              ${isDateSelected(date) ? 'bg-green-800 text-stone-100 scale-105 shadow-lg' : ''} 
-              ${locked ? 'bg-stone-200 text-stone-400 cursor-not-allowed opacity-60' : ''} 
-              ${!isDateSelected(date) && !locked && hoveredDate === date ? 'bg-stone-200 scale-110 shadow-md text-green-900' : ''} 
-              ${!isDateSelected(date) && !locked && hoveredDate !== date ? 'bg-white text-stone-700 border border-stone-100 hover:border-green-800 cursor-pointer' : ''} 
+              className={`aspect-square flex items-center justify-center rounded-full text-sm font-medium transition-all duration-200 transform 
+              ${isDateSelected(date) ? 'bg-gradient-to-tr from-pink-300 to-violet-300 text-white scale-110 shadow-md' : ''} 
+              ${locked ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : ''} 
+              ${!isDateSelected(date) && !locked && hoveredDate === date ? 'bg-sky-100 text-sky-600 scale-110' : ''} 
+              ${!isDateSelected(date) && !locked && hoveredDate !== date ? 'bg-white text-slate-600 hover:bg-violet-50 cursor-pointer' : ''} 
               ${isDateBooked(date) && showBookedDates ? 'relative' : ''}`}>
               {date}
-              {isDateBooked(date) && showBookedDates && <span className="absolute bottom-1 w-1 h-1 bg-stone-500 rounded-full"></span>}
+              {isDateBooked(date) && showBookedDates && <span className="absolute bottom-2 w-1 h-1 bg-pink-300 rounded-full"></span>}
             </button>
           );
         })}
       </div>
       {showBookedDates && (
-        <div className="mt-4 flex gap-4 text-xs text-stone-500">
-          <div className="flex items-center gap-1"><div className="w-3 h-3 bg-stone-300 rounded"></div><span>Unavailable</span></div>
-          <div className="flex items-center gap-1"><div className="w-3 h-3 bg-green-800 rounded"></div><span>Selected</span></div>
+        <div className="mt-4 flex gap-4 text-xs text-slate-400 justify-center">
+          <div className="flex items-center gap-1"><div className="w-3 h-3 bg-slate-200 rounded-full"></div><span>Booked</span></div>
+          <div className="flex items-center gap-1"><div className="w-3 h-3 bg-gradient-to-tr from-pink-300 to-violet-300 rounded-full"></div><span>Selected</span></div>
         </div>
       )}
     </div>
@@ -135,90 +135,97 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-800 font-sans">
-      {/* Navbar - Forest Green */}
-      <nav className="bg-green-900 shadow-md sticky top-0 z-50 border-b-4 border-amber-900">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-violet-50 font-sans text-slate-600">
+      {/* Navbar - Soft Pastel Gradient */}
+      <nav className="bg-gradient-to-r from-violet-200 via-pink-200 to-sky-200 shadow-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
-            <button onClick={() => { setCurrentPage('home'); setMobileMenuOpen(false); }} className="flex items-center hover:opacity-90 transition-opacity">
-              <img src={infusionLogo} alt="INFUSION" className="h-64 w-auto object-contain" />
+            <button onClick={() => { setCurrentPage('home'); setMobileMenuOpen(false); }} className="flex items-center hover:opacity-80 transition-opacity">
+              <img src={infusionLogo} alt="INFUSION" className="h-64 w-auto object-contain drop-shadow-sm" />
             </button>
             <div className="hidden md:flex space-x-8">
               {['home', 'services', 'team', 'blog', 'contact'].map(p => (
-                <button key={p} onClick={() => setCurrentPage(p)} className={`px-3 py-2 text-sm font-medium transition-all capitalize tracking-wide hover:text-amber-100 ${currentPage === p ? 'text-amber-100 border-b-2 border-amber-100' : 'text-stone-300'}`}>{p}</button>
+                <button key={p} onClick={() => setCurrentPage(p)} className={`px-4 py-2 text-sm font-semibold rounded-full transition-all capitalize ${currentPage === p ? 'bg-white text-violet-500 shadow-sm' : 'text-slate-600 hover:bg-white/50 hover:text-violet-500'}`}>{p}</button>
               ))}
             </div>
             <div className="md:hidden">
-              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-stone-100 p-2 hover:bg-green-800 rounded-lg">
+              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-slate-600 p-2 hover:bg-white/30 rounded-lg">
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
           </div>
         </div>
         {mobileMenuOpen && (
-          <div className="md:hidden bg-green-800 px-4 py-4 space-y-2 border-t border-green-700">
+          <div className="md:hidden bg-white/90 backdrop-blur-md px-4 py-4 space-y-2 border-t border-violet-100">
             {['home', 'services', 'team', 'blog', 'contact'].map(p => (
-              <button key={p} onClick={() => { setCurrentPage(p); setMobileMenuOpen(false); }} className="block w-full text-left px-3 py-2 text-stone-100 hover:bg-green-700 rounded capitalize">{p}</button>
+              <button key={p} onClick={() => { setCurrentPage(p); setMobileMenuOpen(false); }} className="block w-full text-left px-3 py-2 text-slate-600 hover:bg-violet-50 rounded-lg capitalize font-medium">{p}</button>
             ))}
           </div>
         )}
       </nav>
 
       {currentPage === 'home' && (
-        <div className="min-h-screen bg-stone-50">
-          {/* Hero Section - Forest Green Background */}
-          <div className="bg-green-900 text-stone-100 py-20 relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')]"></div>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-              <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">Welcome to <span className="text-amber-200 italic">INFUSION</span> Events</h1>
-              <p className="text-xl md:text-2xl mb-10 text-stone-300 max-w-3xl mx-auto font-light">Where nature meets elegance. We curate organic, unforgettable experiences.</p>
-              <button onClick={() => setCurrentPage('contact')} className="bg-amber-900 hover:bg-amber-800 text-stone-100 font-bold py-4 px-10 rounded-lg text-lg transition-all transform hover:scale-105 shadow-lg border border-amber-800">Start Planning</button>
+        <div className="min-h-screen">
+          {/* Hero Section */}
+          <div className="bg-gradient-to-b from-violet-100/50 to-transparent py-24 relative overflow-hidden">
+             {/* Decorative blobs */}
+             <div className="absolute top-20 left-10 w-64 h-64 bg-teal-200/30 rounded-full blur-3xl -z-10"></div>
+             <div className="absolute bottom-20 right-10 w-80 h-80 bg-pink-200/30 rounded-full blur-3xl -z-10"></div>
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <h1 className="text-5xl md:text-7xl font-bold mb-6 text-slate-700">Welcome to <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-pink-400">INFUSION</span> Events</h1>
+              <p className="text-xl md:text-2xl mb-10 text-slate-500 max-w-3xl mx-auto font-light">Where dreams meet reality. We curate gentle, unforgettable experiences.</p>
+              <button onClick={() => setCurrentPage('contact')} className="bg-sky-300 hover:bg-sky-400 text-white font-bold py-4 px-10 rounded-full text-lg transition-all transform hover:scale-105 shadow-lg shadow-sky-100">Start Planning</button>
             </div>
           </div>
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="mb-16 text-center">
-              <h2 className="text-4xl font-bold text-stone-800 mb-6 font-serif">Our Philosophy</h2>
-              <div className="w-20 h-1 bg-green-900 mx-auto mb-8"></div>
-              <p className="text-lg text-stone-600 max-w-4xl mx-auto leading-relaxed">INFUSION Events is grounded in the belief that every event should feel natural and effortless. We blend meticulous planning with organic design to create moments that last.</p>
+              <h2 className="text-4xl font-bold text-slate-700 mb-6">Who We Are</h2>
+              <div className="flex justify-center gap-2 mb-8">
+                  <div className="w-8 h-2 bg-violet-300 rounded-full"></div>
+                  <div className="w-8 h-2 bg-pink-300 rounded-full"></div>
+                  <div className="w-8 h-2 bg-sky-300 rounded-full"></div>
+              </div>
+              <p className="text-lg text-slate-500 max-w-4xl mx-auto">INFUSION Events is about bringing a soft, personal touch to extraordinary experiences. From galas to intimate celebrations, we infuse every event with color and joy.</p>
             </div>
             
             <div className="mb-16">
-              <h2 className="text-4xl font-bold text-stone-800 mb-10 text-center font-serif">Featured Gatherings</h2>
+              <h2 className="text-4xl font-bold text-slate-700 mb-10 text-center">Our Portfolio</h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {pastEvents.map(e => (
-                  <div key={e.id} className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-all hover:shadow-xl cursor-pointer group border border-stone-200">
+                  <div key={e.id} className="bg-white rounded-3xl shadow-lg shadow-slate-100 overflow-hidden transform hover:scale-105 transition-all hover:shadow-xl hover:shadow-pink-100 cursor-pointer group">
                     <div className="relative overflow-hidden h-56">
-                      <img src={e.image} alt={e.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 sepia-[0.2]" />
-                      <div className="absolute inset-0 bg-green-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                        <p className="text-stone-100 text-sm font-semibold">{new Date(e.date).toLocaleDateString('en-GB')}</p>
+                      <img src={e.image} alt={e.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-violet-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <p className="text-white text-sm font-bold drop-shadow-md">{new Date(e.date).toLocaleDateString('en-GB')}</p>
                       </div>
                     </div>
-                    <div className="p-5 bg-amber-50">
-                      <h3 className="font-bold text-lg text-green-900 mb-2 font-serif">{e.name}</h3>
-                      <p className="text-sm text-stone-600"><Users className="w-4 h-4 inline mr-1 text-amber-800" />{e.attendees} guests</p>
+                    <div className="p-6">
+                      <h3 className="font-bold text-lg text-slate-700 mb-2 group-hover:text-pink-500 transition-colors">{e.name}</h3>
+                      <p className="text-sm text-slate-400"><Users className="w-4 h-4 inline mr-1 text-teal-400" />{e.attendees} guests</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
             
-            <div className="mb-16 bg-white p-8 rounded-xl shadow-md border border-stone-200">
-              <h2 className="text-4xl font-bold text-stone-800 mb-8 text-center font-serif">Availability</h2>
+            <div className="mb-16 bg-white/60 backdrop-blur-sm p-10 rounded-3xl shadow-sm border border-white">
+              <h2 className="text-4xl font-bold text-slate-700 mb-8 text-center">Availability</h2>
                 <div className="max-w-2xl mx-auto"><EventCalendar onDateSelect={(d) => { setSelectedDate(d); setFormStep('form'); setCurrentPage('contact'); }} selectedDate={selectedDate} showBookedDates={true} /></div>
             </div>
             
-            <div className="bg-green-900 text-stone-100 rounded-xl shadow-lg p-10 text-center">
-              <h2 className="text-3xl font-bold mb-6 font-serif">Let's Connect</h2>
-              <div className="flex justify-center space-x-8 mb-8">
-                <a href="#" className="text-stone-300 hover:text-amber-200 transform hover:scale-110 transition-all"><Facebook className="w-8 h-8" /></a>
-                <a href="#" className="text-stone-300 hover:text-amber-200 transform hover:scale-110 transition-all"><Instagram className="w-8 h-8" /></a>
-                <a href="#" className="text-stone-300 hover:text-amber-200 transform hover:scale-110 transition-all"><Linkedin className="w-8 h-8" /></a>
-                <a href="#" className="text-stone-300 hover:text-amber-200 transform hover:scale-110 transition-all"><Twitter className="w-8 h-8" /></a>
+            <div className="bg-gradient-to-r from-violet-100 via-pink-100 to-sky-100 rounded-3xl shadow-lg p-12 text-center">
+              <h2 className="text-3xl font-bold mb-8 text-slate-700">Let's Connect</h2>
+              <div className="flex justify-center space-x-8 mb-10">
+                <a href="#" className="bg-white p-3 rounded-full text-violet-400 hover:text-violet-600 hover:bg-violet-50 transform hover:scale-110 transition-all shadow-sm"><Facebook className="w-6 h-6" /></a>
+                <a href="#" className="bg-white p-3 rounded-full text-pink-400 hover:text-pink-600 hover:bg-pink-50 transform hover:scale-110 transition-all shadow-sm"><Instagram className="w-6 h-6" /></a>
+                <a href="#" className="bg-white p-3 rounded-full text-sky-400 hover:text-sky-600 hover:bg-sky-50 transform hover:scale-110 transition-all shadow-sm"><Linkedin className="w-6 h-6" /></a>
+                <a href="#" className="bg-white p-3 rounded-full text-teal-400 hover:text-teal-600 hover:bg-teal-50 transform hover:scale-110 transition-all shadow-sm"><Twitter className="w-6 h-6" /></a>
               </div>
               <div>
-                <button onClick={() => setCurrentPage('contact')} className="bg-stone-100 text-green-900 hover:bg-white font-bold py-3 px-8 rounded-lg transition-all shadow-lg">
-                  <Mail className="w-5 h-5 inline mr-2" />Contact Us
+                <button onClick={() => setCurrentPage('contact')} className="bg-white text-slate-600 hover:text-pink-500 font-bold py-3 px-8 rounded-full transition-all shadow-md hover:shadow-lg">
+                  <Mail className="w-5 h-5 inline mr-2 text-pink-300" />Get in Touch
                 </button>
               </div>
             </div>
@@ -227,42 +234,43 @@ const App = () => {
       )}
 
       {currentPage === 'contact' && (
-        <div className="min-h-screen bg-stone-100 py-12">
+        <div className="min-h-screen py-12 relative">
+           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-b from-sky-100/40 to-transparent rounded-full blur-3xl -z-10"></div>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-5xl font-bold text-center mb-8 text-green-900 font-serif">Reserve Your Date</h1>
+            <h1 className="text-5xl font-bold text-center mb-8 text-slate-700">Plan Your Event</h1>
             {formStep === 'calendar' ? (
               <div>
-                <p className="text-center text-stone-600 mb-8 text-lg">Please select a date for your event.</p>
+                <p className="text-center text-slate-500 mb-8 text-lg">Select a date to begin your journey.</p>
                 <EventCalendar onDateSelect={(d) => { setSelectedDate(d); setFormStep('form'); }} selectedDate={selectedDate} showBookedDates={true} />
               </div>
             ) : (
-              <div className="bg-amber-50 rounded-xl shadow-xl p-8 border border-stone-200">
-                  <div className="mb-8 border-b border-stone-300 pb-6">
-                  <button onClick={() => setFormStep('calendar')} className="text-green-800 hover:text-green-900 font-medium flex items-center transition-all hover:-translate-x-1">
-                    <ChevronLeft className="w-5 h-5 mr-1" />Select Different Date
+              <div className="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl shadow-pink-100/50 p-8 border border-white">
+                  <div className="mb-8 border-b border-slate-100 pb-6">
+                  <button onClick={() => setFormStep('calendar')} className="text-pink-400 hover:text-pink-600 font-medium flex items-center transition-all hover:-translate-x-1">
+                    <ChevronLeft className="w-5 h-5 mr-1" />Pick a Different Date
                   </button>
-                  <p className="text-lg text-stone-600 mt-4">Chosen Date: <span className="font-bold text-green-900 text-xl">{formatSelectedDate(selectedDate)}</span></p>
+                  <p className="text-lg text-slate-500 mt-4">Selected Date: <span className="font-bold text-violet-500 bg-violet-50 px-3 py-1 rounded-full">{formatSelectedDate(selectedDate)}</span></p>
                 </div>
                 <div className="space-y-6">
-                  <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">Name *</label><input type="text" value={formData.fullName} onChange={(e) => setFormData({...formData, fullName: e.target.value})} className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all" placeholder="Your Name" /></div>
+                  <div><label className="block text-slate-600 font-semibold mb-2 pl-1">Full Name *</label><input type="text" value={formData.fullName} onChange={(e) => setFormData({...formData, fullName: e.target.value})} className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-pink-200 transition-all text-slate-600" placeholder="Jane Doe" /></div>
                     <div className="grid md:grid-cols-2 gap-6">
-                    <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">Email *</label><input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all" placeholder="email@domain.com" /></div>
-                    <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">Phone *</label><input type="tel" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all" placeholder="+44 20 7946 0000" /></div>
+                    <div><label className="block text-slate-600 font-semibold mb-2 pl-1">Email *</label><input type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-sky-200 transition-all text-slate-600" placeholder="jane@example.com" /></div>
+                    <div><label className="block text-slate-600 font-semibold mb-2 pl-1">Phone *</label><input type="tel" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-teal-200 transition-all text-slate-600" placeholder="+44 20 7946 0000" /></div>
                   </div>
                   <div className="grid md:grid-cols-2 gap-6">
-                    <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">Start *</label><input type="time" value={formData.startTime} onChange={(e) => setFormData({...formData, startTime: e.target.value})} className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all" /></div>
-                    <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">End *</label><input type="time" value={formData.endTime} onChange={(e) => setFormData({...formData, endTime: e.target.value})} className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all" /></div>
+                    <div><label className="block text-slate-600 font-semibold mb-2 pl-1">Start Time *</label><input type="time" value={formData.startTime} onChange={(e) => setFormData({...formData, startTime: e.target.value})} className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-violet-200 transition-all text-slate-600" /></div>
+                    <div><label className="block text-slate-600 font-semibold mb-2 pl-1">End Time *</label><input type="time" value={formData.endTime} onChange={(e) => setFormData({...formData, endTime: e.target.value})} className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-violet-200 transition-all text-slate-600" /></div>
                   </div>
                   <div className="grid md:grid-cols-2 gap-6">
-                    <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">Guest Count *</label><input type="number" min="1" value={formData.attendees} onChange={(e) => setFormData({...formData, attendees: e.target.value})} className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all" placeholder="50" /></div>
-                    <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">Event Type *</label><select value={formData.eventType} onChange={(e) => setFormData({...formData, eventType: e.target.value})} className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all">
+                    <div><label className="block text-slate-600 font-semibold mb-2 pl-1">Attendees *</label><input type="number" min="1" value={formData.attendees} onChange={(e) => setFormData({...formData, attendees: e.target.value})} className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-pink-200 transition-all text-slate-600" placeholder="50" /></div>
+                    <div><label className="block text-slate-600 font-semibold mb-2 pl-1">Event Type *</label><select value={formData.eventType} onChange={(e) => setFormData({...formData, eventType: e.target.value})} className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-sky-200 transition-all text-slate-600">
                       <option value="">Select type</option><option value="corporate">Corporate Event</option><option value="wedding">Wedding</option><option value="birthday">Birthday</option><option value="conference">Conference</option><option value="gala">Gala</option><option value="other">Other</option>
                     </select></div>
                   </div>
-                  <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">Venue Address *</label><input type="text" value={formData.location} onChange={(e) => setFormData({...formData, location: e.target.value})} className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all" placeholder="123 Forest Lane" /></div>
-                  <div><label className="block text-stone-700 font-bold mb-2 uppercase tracking-wider text-xs">Notes</label><textarea value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} rows="4" className="w-full px-4 py-3 bg-white border border-stone-300 rounded-lg focus:ring-2 focus:ring-green-800 focus:border-transparent transition-all" placeholder="Any specific natural themes?"></textarea></div>
-                  <button onClick={handleFormSubmit} className="w-full bg-green-900 hover:bg-green-800 text-white font-bold py-4 px-8 rounded-lg transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center border border-green-700">
-                    <Send className="w-5 h-5 mr-2" />Send Inquiry
+                  <div><label className="block text-slate-600 font-semibold mb-2 pl-1">Location *</label><input type="text" value={formData.location} onChange={(e) => setFormData({...formData, location: e.target.value})} className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-teal-200 transition-all text-slate-600" placeholder="123 Pastel Lane" /></div>
+                  <div><label className="block text-slate-600 font-semibold mb-2 pl-1">Message</label><textarea value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} rows="4" className="w-full px-4 py-3 bg-slate-50 border-2 border-transparent focus:bg-white rounded-2xl focus:ring-0 focus:border-violet-200 transition-all text-slate-600" placeholder="Tell us your vision..."></textarea></div>
+                  <button onClick={handleFormSubmit} className="w-full bg-gradient-to-r from-violet-300 to-pink-300 hover:from-violet-400 hover:to-pink-400 text-white font-bold py-4 px-8 rounded-2xl transition-all transform hover:scale-[1.02] shadow-md shadow-pink-100 flex items-center justify-center">
+                    <Send className="w-5 h-5 mr-2" />Send Request
                   </button>
                 </div>
               </div>
@@ -272,36 +280,36 @@ const App = () => {
       )}
 
       {currentPage === 'team' && (
-        <div className="min-h-screen bg-stone-100 py-12">
+        <div className="min-h-screen py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-5xl font-bold text-center mb-4 text-green-900 font-serif">The Team</h1>
-            <p className="text-center text-stone-600 text-lg mb-12 max-w-2xl mx-auto">Cultivating experiences from the ground up</p>
+            <h1 className="text-5xl font-bold text-center mb-4 text-slate-700">Our Family</h1>
+            <p className="text-center text-slate-500 text-lg mb-12 max-w-2xl mx-auto">The gentle hands behind every detail</p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
         {teamMembers.map(m => (
-          <div key={m.id} className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-all border border-stone-200">
-            <div className="h-72 overflow-hidden">
-                 <img src={m.image} alt={m.name} className={`w-full h-full object-cover ${m.imagePosition || 'object-center'} sepia-[0.1]`} />
+          <div key={m.id} className="bg-white rounded-3xl shadow-lg shadow-slate-100 overflow-hidden transform hover:scale-105 transition-all hover:shadow-pink-100 border border-slate-50">
+            <div className="p-3 pb-0">
+                 <img src={m.image} alt={m.name} className={`w-full h-64 object-cover rounded-2xl ${m.imagePosition || 'object-center'}`} />
             </div>
-                  <div className="p-6 bg-amber-50">
-                    <h3 className="text-2xl font-bold text-stone-800 mb-1 font-serif">{m.name}</h3>
-                    <p className="text-amber-800 font-semibold mb-3 text-sm uppercase tracking-wider">{m.role}</p>
-                    <p className="text-stone-600 mb-4 text-sm leading-relaxed">{m.bio}</p>
-                    <div className="space-y-2 mb-4 pt-4 border-t border-stone-200">
-                      <a href={`mailto:${m.email}`} className="flex items-center text-stone-600 hover:text-green-800 transition"><Mail className="w-4 h-4 mr-2" />{m.email}</a>
-                      <a href={`tel:${m.phone.replace(/[^+\d]/g,'')}`} className="flex items-center text-stone-600 hover:text-green-800 transition"><Phone className="w-4 h-4 mr-2" />{m.phone}</a>
+                  <div className="p-6 text-center">
+                    <h3 className="text-2xl font-bold text-slate-700 mb-1">{m.name}</h3>
+                    <p className="text-violet-400 font-semibold mb-3 text-sm uppercase tracking-widest">{m.role}</p>
+                    <p className="text-slate-500 mb-6 text-sm leading-relaxed">{m.bio}</p>
+                    <div className="space-y-2 mb-6">
+                      <a href={`mailto:${m.email}`} className="flex items-center justify-center text-slate-500 hover:text-pink-400 transition text-sm"><Mail className="w-4 h-4 mr-2" />{m.email}</a>
+                      <a href={`tel:${m.phone.replace(/[^+\d]/g,'')}`} className="flex items-center justify-center text-slate-500 hover:text-pink-400 transition text-sm"><Phone className="w-4 h-4 mr-2" />{m.phone}</a>
                     </div>
-                    <div className="flex space-x-4">
-                      <a href="#" className="text-stone-400 hover:text-green-800 transition"><Linkedin className="w-5 h-5" /></a>
-                      <a href="#" className="text-stone-400 hover:text-green-800 transition"><Twitter className="w-5 h-5" /></a>
-                      <a href="#" className="text-stone-400 hover:text-green-800 transition"><Instagram className="w-5 h-5" /></a>
+                    <div className="flex justify-center space-x-4">
+                      <a href="#" className="bg-sky-50 p-2 rounded-full text-sky-400 hover:bg-sky-100 transition"><Linkedin className="w-5 h-5" /></a>
+                      <a href="#" className="bg-teal-50 p-2 rounded-full text-teal-400 hover:bg-teal-100 transition"><Twitter className="w-5 h-5" /></a>
+                      <a href="#" className="bg-pink-50 p-2 rounded-full text-pink-400 hover:bg-pink-100 transition"><Instagram className="w-5 h-5" /></a>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
             <div className="text-center">
-              <button onClick={() => setCurrentPage('contact')} className="bg-amber-900 hover:bg-amber-800 text-stone-100 font-bold py-4 px-8 rounded-lg transition-all transform hover:scale-105 shadow-lg">
-                <Mail className="w-5 h-5 inline mr-2" />Reach Out
+              <button onClick={() => setCurrentPage('contact')} className="bg-teal-300 hover:bg-teal-400 text-white font-bold py-4 px-8 rounded-full transition-all transform hover:scale-105 shadow-md shadow-teal-100">
+                <Mail className="w-5 h-5 inline mr-2" />Contact The Team
               </button>
             </div>
           </div>
@@ -309,45 +317,47 @@ const App = () => {
       )}
 
       {currentPage === 'services' && (
-        <div className="min-h-screen bg-stone-50 py-12">
+        <div className="min-h-screen py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-5xl font-bold text-center mb-4 text-green-900 font-serif">Services</h1>
-            <p className="text-center text-stone-600 text-lg mb-12">Grounded in quality, elevated by design</p>
+            <h1 className="text-5xl font-bold text-center mb-4 text-slate-700">Our Services</h1>
+            <p className="text-center text-slate-500 text-lg mb-12">Crafting moments of joy</p>
             <div className="mb-16">
-              <div className="relative bg-green-900 rounded-xl shadow-xl overflow-hidden border-4 border-amber-50">
-                <div className="relative h-96">
-                  <img src={pastEvents[carouselIndex].image} alt={pastEvents[carouselIndex].name} className="w-full h-full object-cover opacity-80" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-green-900 via-transparent to-transparent flex items-end">
-                    <div className="p-8 text-stone-100">
-                      <h3 className="text-3xl font-bold mb-2 font-serif">{pastEvents[carouselIndex].name}</h3>
-                      <p className="text-lg text-amber-100"><Calendar className="w-5 h-5 inline mr-2" />{new Date(pastEvents[carouselIndex].date).toLocaleDateString('en-GB')}</p>
-                      <p className="text-lg text-amber-100"><Users className="w-5 h-5 inline mr-2" />{pastEvents[carouselIndex].attendees} guests</p>
+              <div className="relative bg-white rounded-3xl shadow-xl shadow-violet-100 overflow-hidden p-3">
+                <div className="relative h-96 rounded-2xl overflow-hidden">
+                  <img src={pastEvents[carouselIndex].image} alt={pastEvents[carouselIndex].name} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-violet-900/50 to-transparent flex items-end">
+                    <div className="p-8 text-white">
+                      <h3 className="text-3xl font-bold mb-2">{pastEvents[carouselIndex].name}</h3>
+                      <div className="flex gap-4">
+                         <p className="text-lg flex items-center"><Calendar className="w-5 h-5 mr-2 text-pink-200" />{new Date(pastEvents[carouselIndex].date).toLocaleDateString('en-GB')}</p>
+                         <p className="text-lg flex items-center"><Users className="w-5 h-5 mr-2 text-sky-200" />{pastEvents[carouselIndex].attendees} guests</p>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <button onClick={() => setCarouselIndex((carouselIndex - 1 + pastEvents.length) % pastEvents.length)} className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white p-3 rounded-full transition shadow-lg text-green-900">
+                <button onClick={() => setCarouselIndex((carouselIndex - 1 + pastEvents.length) % pastEvents.length)} className="absolute left-6 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full transition shadow-lg text-slate-600">
                   <ChevronLeft className="w-6 h-6" />
                 </button>
-                <button onClick={() => setCarouselIndex((carouselIndex + 1) % pastEvents.length)} className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white p-3 rounded-full transition shadow-lg text-green-900">
+                <button onClick={() => setCarouselIndex((carouselIndex + 1) % pastEvents.length)} className="absolute right-6 top-1/2 transform -translate-y-1/2 bg-white/90 hover:bg-white p-3 rounded-full transition shadow-lg text-slate-600">
                   <ChevronRight className="w-6 h-6" />
                 </button>
-                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                  {pastEvents.map((_, i) => (<button key={i} onClick={() => setCarouselIndex(i)} className={`w-3 h-3 rounded-full transition ${i === carouselIndex ? 'bg-amber-400' : 'bg-stone-400'}`} />))}
+                <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                  {pastEvents.map((_, i) => (<button key={i} onClick={() => setCarouselIndex(i)} className={`w-3 h-3 rounded-full transition ${i === carouselIndex ? 'bg-white' : 'bg-white/50'}`} />))}
                 </div>
               </div>
             </div>
             <div className="grid md:grid-cols-3 gap-8 mb-12">
-              {[{ title: 'Corporate', icon: '🏢', desc: 'Grounded professionalism' }, { title: 'Weddings', icon: '💒', desc: 'Naturally beautiful unions' }, { title: 'Private', icon: '🎉', desc: 'Intimate gatherings' }].map((s, i) => (
-                <div key={i} className="bg-amber-50 rounded-xl shadow-md p-8 text-center transform hover:scale-105 transition border border-stone-200 hover:border-green-800 group">
-                  <div className="text-6xl mb-4 text-green-800 group-hover:scale-110 transition-transform">{s.icon}</div>
-                  <h3 className="text-2xl font-bold text-green-900 mb-3 font-serif">{s.title}</h3>
-                  <p className="text-stone-600">{s.desc}</p>
+              {[{ title: 'Corporate', icon: '🏢', desc: 'Smooth, professional gatherings', color: 'bg-sky-100 text-sky-500' }, { title: 'Weddings', icon: '💒', desc: 'Dreamy, romantic unions', color: 'bg-pink-100 text-pink-500' }, { title: 'Private', icon: '🎉', desc: 'Joyful celebrations', color: 'bg-teal-100 text-teal-500' }].map((s, i) => (
+                <div key={i} className="bg-white rounded-3xl shadow-lg shadow-slate-100 p-8 text-center transform hover:scale-105 transition border border-slate-50 group">
+                  <div className={`text-4xl mb-6 w-20 h-20 mx-auto flex items-center justify-center rounded-full ${s.color} group-hover:scale-110 transition-transform`}>{s.icon}</div>
+                  <h3 className="text-2xl font-bold text-slate-700 mb-3">{s.title}</h3>
+                  <p className="text-slate-500">{s.desc}</p>
                 </div>
               ))}
             </div>
             <div className="text-center">
-              <button onClick={() => setCurrentPage('contact')} className="bg-green-900 hover:bg-green-800 text-stone-100 font-bold py-4 px-8 rounded-lg transition-all transform hover:scale-105 shadow-lg">
-                <Mail className="w-5 h-5 inline mr-2" />Plan Your Event
+              <button onClick={() => setCurrentPage('contact')} className="bg-pink-300 hover:bg-pink-400 text-white font-bold py-4 px-8 rounded-full transition-all transform hover:scale-105 shadow-md shadow-pink-100">
+                <Mail className="w-5 h-5 inline mr-2" />Book Your Event
               </button>
             </div>
           </div>
@@ -355,21 +365,21 @@ const App = () => {
       )}
 
       {currentPage === 'blog' && (
-        <div className="min-h-screen bg-stone-50 py-12">
+        <div className="min-h-screen py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-5xl font-bold text-center mb-4 text-green-900 font-serif">Journal</h1>
-            <p className="text-center text-stone-600 text-lg mb-12">Stories from the field</p>
+            <h1 className="text-5xl font-bold text-center mb-4 text-slate-700">Event Diary</h1>
+            <p className="text-center text-slate-500 text-lg mb-12">Musings and memories</p>
             {selectedBlogPost ? (
               <div className="max-w-4xl mx-auto">
-                <button onClick={() => setSelectedBlogPost(null)} className="text-green-800 hover:text-green-900 font-medium flex items-center mb-6">
-                  <ChevronLeft className="w-5 h-5 mr-1" />Back to Journal
+                <button onClick={() => setSelectedBlogPost(null)} className="text-violet-400 hover:text-violet-600 font-medium flex items-center mb-6">
+                  <ChevronLeft className="w-5 h-5 mr-1" />Back to Diary
                 </button>
-                <div className="bg-amber-50 rounded-xl shadow-xl overflow-hidden border border-stone-200">
+                <div className="bg-white rounded-3xl shadow-xl shadow-slate-100 overflow-hidden border border-slate-50">
                   <img src={selectedBlogPost.image} alt={selectedBlogPost.title} className="w-full h-96 object-cover" />
           <div className="p-8">
-            <p className="text-amber-800 font-semibold mb-2">{new Date(selectedBlogPost.date).toLocaleDateString('en-GB')}</p>
-                    <h2 className="text-4xl font-bold text-green-900 mb-6 font-serif">{selectedBlogPost.title}</h2>
-                    <p className="text-stone-700 text-lg leading-relaxed">{selectedBlogPost.content}</p>
+            <p className="text-pink-400 font-semibold mb-2">{new Date(selectedBlogPost.date).toLocaleDateString('en-GB')}</p>
+                    <h2 className="text-4xl font-bold text-slate-700 mb-6">{selectedBlogPost.title}</h2>
+                    <p className="text-slate-600 text-lg leading-relaxed">{selectedBlogPost.content}</p>
                   </div>
                 </div>
               </div>
@@ -377,13 +387,15 @@ const App = () => {
               <>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
                   {blogPosts.map(p => (
-                    <div key={p.id} className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition cursor-pointer border border-stone-200 group" onClick={() => setSelectedBlogPost(p)}>
-                      <img src={p.image} alt={p.title} className="w-full h-48 object-cover sepia-[0.2] group-hover:sepia-0 transition-all" />
-                      <div className="p-6 bg-amber-50">
-                        <p className="text-green-800 text-sm font-semibold mb-2">{new Date(p.date).toLocaleDateString('en-GB')}</p>
-                        <h3 className="text-xl font-bold text-stone-800 mb-3 font-serif">{p.title}</h3>
-                        <p className="text-stone-600 mb-4">{p.excerpt}</p>
-                        <span className="text-amber-800 font-semibold hover:text-amber-900 border-b border-amber-800">Read Story →</span>
+                    <div key={p.id} className="bg-white rounded-3xl shadow-md shadow-slate-100 overflow-hidden transform hover:scale-105 transition cursor-pointer border border-slate-50 group" onClick={() => setSelectedBlogPost(p)}>
+                      <div className="h-48 overflow-hidden relative">
+                         <img src={p.image} alt={p.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                      </div>
+                      <div className="p-6">
+                        <p className="text-sky-400 text-sm font-semibold mb-2">{new Date(p.date).toLocaleDateString('en-GB')}</p>
+                        <h3 className="text-xl font-bold text-slate-700 mb-3 group-hover:text-pink-400 transition-colors">{p.title}</h3>
+                        <p className="text-slate-500 mb-4 text-sm">{p.excerpt}</p>
+                        <span className="text-violet-400 font-medium hover:text-violet-600">Read More →</span>
                       </div>
                     </div>
                   ))}
@@ -394,11 +406,11 @@ const App = () => {
         </div>
       )}
 
-      <footer className="bg-stone-900 text-stone-400 py-12 border-t-8 border-green-900">
+      <footer className="bg-white text-slate-500 py-12 border-t border-violet-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-           <img src={infusionLogo} alt="INFUSION" className="h-48 mx-auto mb-6 opacity-80" />
-          <p className="text-lg mb-2 text-stone-300">© 2025 INFUSION Events. All rights reserved.</p>
-          <p className="text-stone-500 text-sm">Rooted in Excellence.</p>
+           <img src={infusionLogo} alt="INFUSION" className="h-48 mx-auto mb-6 opacity-60 hover:opacity-100 transition-opacity" />
+          <p className="text-lg mb-2">© 2025 INFUSION Events. All rights reserved.</p>
+          <p className="text-sm text-slate-400">Created with love and soft colors.</p>
         </div>
       </footer>
     </div>
